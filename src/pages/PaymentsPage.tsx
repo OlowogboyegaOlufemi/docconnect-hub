@@ -2,7 +2,13 @@ import { useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { QUERY_STALE_TIMES, QUERY_RETRY_CONFIG, DUES_CONFIG } from '@/lib/constants';
+import { QUERY_STALE_TIMES, QUERY_RETRY_CONFIG } from '@/lib/constants';
+
+const DUES_CONFIG: Record<string, { amount: number; label: string }> = {
+  nma_annual: { amount: 25000, label: 'NMA Annual Dues' },
+  mdcn_fee: { amount: 15000, label: 'MDCN Annual Practising Fee' },
+  state_chapter: { amount: 5000, label: 'State Chapter Dues' },
+};
 import { BottomNav } from '@/components/BottomNav';
 import { SkeletonList } from '@/components/SkeletonCard';
 import { Button } from '@/components/ui/button';
