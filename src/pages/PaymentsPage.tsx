@@ -149,7 +149,7 @@ export default function PaymentsPage() {
         </TabsContent>
 
         <TabsContent value="dues" className="mt-4 space-y-3">
-          {Object.entries(DUES_CONFIG).map(([key, config]) => (
+          {(Object.entries(DUES_CONFIG) as [string, { amount: number; label: string }][]).map(([key, config]) => (
             <div key={key} className="border border-border rounded-xl p-4 bg-card flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium">{config.label}</p>
