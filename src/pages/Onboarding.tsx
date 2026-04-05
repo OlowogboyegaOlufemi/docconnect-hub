@@ -286,7 +286,7 @@ function ProfileSetupStep() {
   const [yearsExp, setYearsExp] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const { SPECIALTIES, NIGERIAN_CITIES } = require('@/lib/constants');
+  
 
   const handleSave = async () => {
     if (!user || !specialty || !hospital || !city) return;
