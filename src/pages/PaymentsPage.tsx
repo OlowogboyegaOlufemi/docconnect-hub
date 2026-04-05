@@ -96,7 +96,7 @@ export default function PaymentsPage() {
   };
 
   // Check which dues are already paid this year
-  const paidDues = new Set(
+  const paidDues: Set<string> = new Set(
     transactions?.filter(t => t.transaction_type === 'dues' && t.status === 'successful' && t.description.includes(new Date().getFullYear().toString()))
       .map(t => {
         if (t.description.includes('NMA')) return 'nma_annual';
