@@ -14,6 +14,7 @@ import JournalsPage from "./pages/JournalsPage";
 import EventsPage from "./pages/EventsPage";
 import PaymentsPage from "./pages/PaymentsPage";
 import ProfilePage from "./pages/ProfilePage";
+import AdminPanel from "./pages/AdminPanel";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -36,6 +37,7 @@ const App = () => (
             <Route path="/events" element={<AuthGuard><EventsPage /></AuthGuard>} />
             <Route path="/payments" element={<AuthGuard><PaymentsPage /></AuthGuard>} />
             <Route path="/profile" element={<AuthGuard><ProfilePage /></AuthGuard>} />
+            <Route path="/admin" element={<AuthGuard><AdminGuard><AdminPanel /></AdminGuard></AuthGuard>} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>
